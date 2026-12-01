@@ -1,0 +1,3 @@
+# pretty URLs
+/download  / 302
+/apk       / 302

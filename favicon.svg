@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="13" ry="13" fill="#000000"/>
+  <g fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 10a20 20 0 0 1 0 40c-3.4 0-6.6-.9-9.4-2.4L13 50l2.6-8.4A20 20 0 0 1 32 10z"/>
+  </g>
+  <text x="32" y="39" font-family="Georgia,'Times New Roman',serif" font-size="17" font-style="italic"
+        font-weight="700" fill="#ffffff" text-anchor="middle">Elite</text>
+</svg>

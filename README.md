@@ -6,7 +6,7 @@ Static site (HTML + CSS + JS). No build step. Upload the whole folder to GitHub 
 
 ## 1. APK upload karo (GitHub Release)
 
-1. GitHub par naya repo banao, jaise `elite-whatsapp`
+1. GitHub par naya repo banao, jaise `EliteWhatsp`
 2. Repo → **Releases** → **Draft a new release**
 3. **Choose a tag** → likho `v2.4.1` → **Create new tag**
 4. **Attach binaries** → apni `.apk` file upload karo
@@ -21,8 +21,8 @@ File kholo: `assets/app.js` — sabse upar `CONFIG` hai:
 
 ```js
 var CONFIG = {
-  apkUrl: 'https://github.com/GITHUB_USER/REPO/releases/latest/download/EliteWhatsApp.apk',
-  releasePage: 'https://github.com/GITHUB_USER/REPO/releases/latest',
+  apkUrl: 'https://github.com/elitevishal/EliteWhatsp/releases/latest/download/EliteWhatsApp.apk',
+  releasePage: 'https://github.com/elitevishal/EliteWhatsp/releases/latest',
   fileName: 'EliteWhatsApp.apk'
 };
 ```
@@ -30,8 +30,8 @@ var CONFIG = {
 `GITHUB_USER` aur `REPO` apne hisaab se badlo. Example:
 
 ```js
-apkUrl: 'https://github.com/elitevishal/elite-whatsapp/releases/latest/download/EliteWhatsApp.apk',
-releasePage: 'https://github.com/elitevishal/elite-whatsapp/releases/latest',
+apkUrl: 'https://github.com/elitevishal/EliteWhatsp/releases/latest/download/EliteWhatsApp.apk',
+releasePage: 'https://github.com/elitevishal/EliteWhatsp/releases/latest',
 ```
 
 ---
@@ -119,3 +119,40 @@ Favicon Google par 1–2 hafte mein dikhega.
 ## Note
 
 Elite WhatsApp ek unofficial mod hai. Page par disclaimer already hai — use mat hatao, ye legally aur ethically zaroori hai.
+
+
+---
+
+## Cloudflare Workers se deploy (naya flow)
+
+Cloudflare ab **Workers Builds** use karta hai, purana Pages nahi. Isliye repo mein `wrangler.jsonc` hona zaroori hai — wo already included hai.
+
+### Dashboard settings
+
+| Field | Value |
+|---|---|
+| Build command | **(khaali chhodo)** |
+| Deploy command | `npx wrangler deploy` *(default, mat badlo)* |
+| Preview command | `npx wrangler preview` *(default, mat badlo)* |
+| Enable Preview builds | ON *(optional)* |
+
+### `wrangler.jsonc`
+
+```jsonc
+{
+  "name": "elitewhatsp",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./",
+    "not_found_handling": "404-page"
+  }
+}
+```
+
+`name` badalne se tumhara URL badal jayega: `https://elitewhatsp.<subdomain>.workers.dev`
+
+### Deploy ke baad
+
+Site URL milega jaise `https://elitewhatsp.elitevishal.workers.dev`
+
+Custom domain add karne ke liye: Worker → **Settings** → **Domains & Routes** → **Add custom domain**

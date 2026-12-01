@@ -1,0 +1,13 @@
+{
+  // Cloudflare Workers — static site config
+  // Project name = tumhara URL: elitewhatsp.<subdomain>.workers.dev
+  "name": "elitewhatsp",
+  "compatibility_date": "2026-12-01",
+
+  "assets": {
+    // Site ki saari files repo root mein hain
+    "directory": "./",
+    // 404.html automatically serve hogi
+    "not_found_handling": "404-page"
+  }
+}

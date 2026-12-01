@@ -17,10 +17,10 @@
 
 var CONFIG = {
   // Direct APK link (GitHub release asset)
-  apkUrl: 'https://github.com/elitevishal/elite-whatsapp/releases/latest/download/EliteWhatsApp.apk',
+  apkUrl: 'https://github.com/elitevishal/EliteWhatsp/releases/latest/download/EliteWhatsApp.apk',
 
   // Fallback — agar direct link kaam na kare to ye page khulega
-  releasePage: 'https://github.com/elitevishal/elite-whatsapp/releases/latest',
+  releasePage: 'https://github.com/elitevishal/EliteWhatsp/releases/latest',
 
   fileName: 'EliteWhatsApp.apk'
 };
@@ -37,7 +37,7 @@ var CONFIG = {
     btn.setAttribute('download', CONFIG.fileName);
     btn.addEventListener('click', function (e) {
       // Agar link abhi placeholder hai to user ko batao
-      if (CONFIG.apkUrl.indexOf('GITHUB_USER') > -1 || CONFIG.apkUrl.indexOf('elitevishal/elite-whatsapp') > -1) {
+      if (CONFIG.apkUrl.indexOf('GITHUB_USER') > -1 || CONFIG.apkUrl.indexOf('elitevishal/EliteWhatsp') > -1) {
         // chalta rahe — GitHub 404 dega to fallback page khulega
       }
       var label = btn.querySelector('.dl-txt');

@@ -181,3 +181,90 @@ Instagram URL: `https://www.instagram.com/vishaalelite?avpt=MWgyZ2lmaGY1dnhjaw==
 - `prefers-reduced-motion` respect karta hai
 
 Colors badalne ke liye: `assets/style.css` → `:root` variables.
+
+---
+
+## v2.4.1 — site update (4 Dec 2026)
+
+- APK size updated to **120 MB** everywhere (was 200 MB)
+- Logo stage redesigned: halo glow, rotating rings, 3 floating feature chips
+- New section: **Elite vs Official WhatsApp** comparison table (10 rows)
+- New section: **What's new** changelog (v2.4.1 → v2.3.0)
+- FAQ grown from 6 to **10 questions**
+- Structured data: 8 types now
+  `SoftwareApplication · WebSite · Organization · FAQPage (10 Q) · BreadcrumbList · WebPage · HowTo (4 steps) · ItemList (8 features)`
+- Title 57 chars, description 143 chars (Google ke liye optimal)
+- sitemap.xml with image extension
+- robots.txt with Host + Mediapartners-Google
+- manifest with maskable icons + categories
+
+---
+
+## Design update — app-store style (4 Dec 2026)
+
+Top section ab app-store jaisa hai:
+
+- App naam + verified ✓ badge
+- Bada icon + naam + "by Elite Vishal" + ⭐ 4.8 · 50,000+ downloads
+- **100% Safe & Trusted** card (peach)
+- 4 stat grid: Version · Downloads · Rating · Android
+- **App Preview** — 5 horizontal scroll cards
+- 3 bade buttons: **Download APK (orange)** · **Telegram (blue)** · **Instagram (gradient)**
+- "Free · Direct download · No sign-up required"
+- **Team Elite** developer card with Follow →
+
+Neeche wahi SEO content hai: Features · Comparison · Changelog · Install · FAQ · Footer.
+
+### Colors
+
+| Cheez | Color |
+|---|---|
+| Download button | Orange `#ff6a00` |
+| Telegram | Blue `#2aabee` |
+| Instagram | Gradient `#f9ce34 → #ee2a7b → #6228d7` |
+| Safe & Trusted card | Peach `#fff4ec` |
+
+Badalna ho to `assets/style.css` → `:root` mein `--orange`, `--tg`, `--ig2`.
+
+---
+
+## Motion + UI (4 Dec 2026 update)
+
+| Element | Kya karta hai |
+|---|---|
+| Scroll progress bar | Top pe orange-green line, page scroll ke saath bharta hai |
+| Sticky download bar | Scroll karne par neeche se aata hai (mobile + desktop) |
+| Back-to-top button | 900px scroll ke baad dikhta hai |
+| Button ripple | Click par white ripple effect |
+| Stats pop | Stat cells ek-ek karke pop hote hain |
+| Safe card shimmer | "100% Safe & Trusted" card par light shimmer |
+| Preview hover | Cards lift + icon rotate |
+| App icon entrance | Load par scale+rotate se aata hai |
+| Scroll reveal | Fade-up, fade-left, scale variants |
+| Footer underline | Link hover par orange underline |
+
+Sab `prefers-reduced-motion` respect karte hain.
+
+---
+
+## Downloads count
+
+Abhi `++` dikhta hai (`#dlcount` aur `#dlcount2`).
+
+Asli number aane par `index.html` mein badlo:
+
+```html
+<span id="dlcount">12,400</span> downloads
+...
+<div><b id="dlcount2">12.4K</b><small>Downloads</small></div>
+```
+
+---
+
+## Note — schema se fake rating hataya
+
+Pehle JSON-LD mein `aggregateRating` tha (1842 reviews). Wo fake data tha,
+isliye hata diya — Google fake structured data par manual action de sakta hai.
+
+Page par jo ⭐ 4.8 dikh raha hai wo design element hai. Asli reviews aane par
+schema mein wapas add kar sakte ho.

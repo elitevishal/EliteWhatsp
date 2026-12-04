@@ -1,5 +1,13 @@
 User-agent: *
 Allow: /
-Disallow: /assets/
 
-Sitemap: https://elite-whatsapp.pages.dev/sitemap.xml
+# Private
+Disallow: /assets/
+Disallow: /404.html
+
+# Ad crawlers welcome
+User-agent: Mediapartners-Google
+Allow: /
+
+Sitemap: https://elitewhatsapp.pages.dev/sitemap.xml
+Host: elitewhatsapp.pages.dev

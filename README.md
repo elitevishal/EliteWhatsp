@@ -156,3 +156,28 @@ Cloudflare ab **Workers Builds** use karta hai, purana Pages nahi. Isliye repo m
 Site URL milega jaise `https://elitewhatsp.elitevishal.workers.dev`
 
 Custom domain add karne ke liye: Worker → **Settings** → **Domains & Routes** → **Add custom domain**
+
+---
+
+## Social links
+
+| Kya | Kahan badalna hai |
+|---|---|
+| Instagram | `index.html` mein `instagram.com/vishaalelite` (4 jagah) |
+| Telegram | `index.html` mein `t.me/EV_2x` (4 jagah) |
+| Developer naam | `index.html` mein `.dev` section |
+
+Instagram URL: `https://www.instagram.com/vishaalelite?avpt=MWgyZ2lmaGY1dnhjaw==`
+
+---
+
+## Design — light theme
+
+- Background: white / very light green-grey
+- Accent: WhatsApp green `#1aa653`
+- Instagram: pink gradient `#c13584`
+- Fonts: Inter + Plus Jakarta Sans
+- Animations: scroll reveal, float, hover lift, button shine
+- `prefers-reduced-motion` respect karta hai
+
+Colors badalne ke liye: `assets/style.css` → `:root` variables.

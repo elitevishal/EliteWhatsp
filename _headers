@@ -4,14 +4,23 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: geolocation=(), microphone=(), camera=()
 
-/assets/*
-  Cache-Control: public, max-age=31536000, immutable
+# HTML — hamesha fresh
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
 
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+# CSS/JS — chhota cache (1 ghanta), immutable NAHI
+/assets/*
+  Cache-Control: public, max-age=3600
+
+# Icons — lambs cache theek hai
 /*.png
   Cache-Control: public, max-age=604800
 
 /*.ico
   Cache-Control: public, max-age=604800
 
-/index.html
-  Cache-Control: public, max-age=0, must-revalidate
+/*.jpg
+  Cache-Control: public, max-age=604800

@@ -6,9 +6,6 @@
    GitHub Release mein APK upload karne ke baad:
      Repo -> Releases -> Draft a new release
      Tag: v2.4.1  |  File: EliteWhatsApp.apk  |  Publish
-
-   Phir neeche apkUrl aur releasePage mein
-   GITHUB_USER / REPO check kar lo.
    ========================================================== */
 
 var CONFIG = {
@@ -22,19 +19,36 @@ var CONFIG = {
 
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- download buttons ---------- */
-  var btns = [document.getElementById('dl-btn'), document.getElementById('dl-btn2')];
+  /* ================= DOWNLOAD BUTTONS ================= */
+  var btns = [
+    document.getElementById('dl-btn'),
+    document.getElementById('dl-btn2'),
+    document.getElementById('dl-btn3')
+  ].filter(Boolean);
   var note = document.getElementById('dl-note');
 
-  function wire(btn) {
-    if (!btn) return;
+  btns.forEach(function (btn) {
     btn.setAttribute('href', CONFIG.apkUrl);
     btn.setAttribute('download', CONFIG.fileName);
-    btn.addEventListener('click', function () {
+
+    btn.addEventListener('click', function (e) {
+      /* ripple */
+      if (!reduceMotion) {
+        var r = document.createElement('span');
+        r.className = 'ripple';
+        var rect = btn.getBoundingClientRect();
+        var size = Math.max(rect.width, rect.height);
+        r.style.width = r.style.height = size + 'px';
+        r.style.left = (e.clientX - rect.left - size / 2) + 'px';
+        r.style.top = (e.clientY - rect.top - size / 2) + 'px';
+        btn.appendChild(r);
+        setTimeout(function () { r.remove(); }, 620);
+      }
+
       var label = btn.querySelector('.dl-txt');
       if (label) {
         var old = label.textContent;
-        label.textContent = 'Starting download…';
+        label.textContent = 'Starting…';
         setTimeout(function () { label.textContent = old; }, 2600);
       }
       if (note) {
@@ -42,12 +56,13 @@ var CONFIG = {
           '" target="_blank" rel="noopener">open the release page</a>.';
       }
     });
-  }
-  btns.forEach(wire);
+  });
 
-  /* ---------- reveal on scroll (with safety fallback) ---------- */
-  var items = document.querySelectorAll('.reveal');
-  function revealAll() { items.forEach(function (el) { el.classList.add('in'); }); }
+  /* ================= REVEAL ON SCROLL ================= */
+  var items = document.querySelectorAll('.reveal, .reveal-l, .reveal-s');
+  function revealAll() {
+    items.forEach(function (el) { el.classList.add('in'); });
+  }
 
   if (reduceMotion || !('IntersectionObserver' in window)) {
     revealAll();
@@ -62,17 +77,67 @@ var CONFIG = {
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
     items.forEach(function (el) { io.observe(el); });
 
-    // Safety: agar 3.5s tak kuch bhi reveal na ho to sab dikha do
     setTimeout(function () {
-      var shown = document.querySelectorAll('.reveal.in').length;
-      if (shown === 0) revealAll();
+      if (document.querySelectorAll('.reveal.in, .reveal-l.in, .reveal-s.in').length === 0) revealAll();
     }, 3500);
-
-    // Safety: page unload/hide par bhi sab visible
     window.addEventListener('pagehide', revealAll);
   }
 
-  /* ---------- smooth scroll for in-page links ---------- */
+  /* ================= STATS POP ================= */
+  var statsWrap = document.querySelector('.stat4');
+  if (statsWrap && 'IntersectionObserver' in window && !reduceMotion) {
+    var so = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        /* har cell ko halka pop — numbers corrupt nahi hote */
+        statsWrap.querySelectorAll('b').forEach(function (b, i) {
+          setTimeout(function () { b.classList.add('pop'); }, i * 90);
+        });
+        so.disconnect();
+      });
+    }, { threshold: 0.4 });
+    so.observe(statsWrap);
+  }
+
+  /* ================= SCROLL PROGRESS ================= */
+  var bar = document.getElementById('progress');
+  var sticky = document.getElementById('stickybar');
+  var totop = document.getElementById('totop');
+  var hdr = document.querySelector('.hdr');
+  var ticking = false;
+
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var y = window.scrollY || document.documentElement.scrollTop;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+
+      if (bar) bar.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
+
+      if (hdr) hdr.style.boxShadow = y > 8 ? '0 6px 24px -16px rgba(11,20,26,.4)' : 'none';
+
+      if (sticky) {
+        /* hero se neeche jaane par sticky bar dikhao */
+        var hero = document.querySelector('.acts');
+        var pass = hero ? (y > hero.getBoundingClientRect().top + y + hero.offsetHeight - 80) : y > 600;
+        sticky.classList.toggle('show', pass);
+      }
+      if (totop) totop.classList.toggle('show', y > 900);
+
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  if (totop) {
+    totop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+  }
+
+  /* ================= SMOOTH SCROLL ================= */
   document.querySelectorAll('a[href^="#"]').forEach(function (a) {
     a.addEventListener('click', function (e) {
       var id = a.getAttribute('href');
@@ -85,7 +150,7 @@ var CONFIG = {
     });
   });
 
-  /* ---------- FAQ: one open at a time ---------- */
+  /* ================= FAQ accordion ================= */
   var faqs = document.querySelectorAll('details.faq');
   faqs.forEach(function (d) {
     d.addEventListener('toggle', function () {
@@ -94,30 +159,14 @@ var CONFIG = {
     });
   });
 
-  /* ---------- header shadow on scroll ---------- */
-  var hdr = document.querySelector('.hdr');
-  if (hdr) {
-    var onScroll = function () {
-      hdr.style.boxShadow = window.scrollY > 8
-        ? '0 6px 24px -16px rgba(11,20,26,.4)'
-        : 'none';
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-  }
-
-  /* ---------- subtle parallax on hero logo ---------- */
-  var logo = document.querySelector('.hero-logo');
-  if (logo && !reduceMotion) {
-    var ticking = false;
-    window.addEventListener('scroll', function () {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(function () {
-        var y = Math.min(window.scrollY, 400);
-        logo.style.transform = 'translateY(' + (y * 0.06) + 'px)';
-        ticking = false;
-      });
-    }, { passive: true });
+  /* ================= preview cards: horizontal wheel ================= */
+  var prev = document.querySelector('.prev');
+  if (prev && !reduceMotion) {
+    prev.addEventListener('wheel', function (e) {
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        prev.scrollLeft += e.deltaY;
+        e.preventDefault();
+      }
+    }, { passive: false });
   }
 })();

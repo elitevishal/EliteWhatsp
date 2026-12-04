@@ -268,3 +268,28 @@ isliye hata diya — Google fake structured data par manual action de sakta hai.
 
 Page par jo ⭐ 4.8 dikh raha hai wo design element hai. Asli reviews aane par
 schema mein wapas add kar sakte ho.
+
+---
+
+## Smart download fallback (v8)
+
+Download button khud check karta hai ki proxy chalu hai ya nahi:
+
+```
+Page load
+   ↓
+HEAD /download
+   ↓
+content-type = application/vnd.android.package-archive ?
+   ├── HAAN  → href = /download        (proxy, koi redirect nahi)
+   └── NAHI  → href = GitHub release   (direct, ek redirect)
+```
+
+Iska matlab: **agar `functions/` upload nahi bhi hua, button phir bhi kaam karega.**
+
+### Config (`assets/app.v8.js`)
+
+```js
+apkUrl:       '/download',                       // proxy
+apkFallback:  'https://github.com/.../EliteWhatsApp.apk',   // fallback
+```

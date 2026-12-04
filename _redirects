@@ -1,3 +1,5 @@
-# pretty URLs
-/download  / 302
-/apk       / 302
+# /download -> functions/download.js (APK proxy)
+# Ye redirect NAHI hai — Pages Function handle karta hai
+
+/apk     /download  302
+/get     /download  302
